@@ -161,6 +161,7 @@ in {
       discord
       electrum
       element-desktop
+      fence
       firefox
       fractal
       fyne
