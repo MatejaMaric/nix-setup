@@ -14,6 +14,7 @@ let
       builtins.elem (nixpkgs.lib.getName pkg) [
         "claude-code"
         "discord"
+        "discord-unwrapped"
         "winbox"
       ];
     permittedInsecurePackages = [

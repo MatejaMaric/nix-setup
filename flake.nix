@@ -2,12 +2,12 @@
   description = "Nix Flake for configuring systems I use";
 
   inputs = {
-    nixpkgs.url = "github:/NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:/NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:/NixOS/nixpkgs/nixpkgs-unstable";
 
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
-    home-manager.url = "github:/nix-community/home-manager/release-26.05";
+    home-manager.url = "github:/nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     disko.url = "github:nix-community/disko";
