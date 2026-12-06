@@ -1,9 +1,6 @@
 # See available options: man 5 configuration.nix
 # Open NixOS manual: nixos-help
-{ config, lib, pkgs, ... }:
-let
-  defaultPkgs = import ../../common/packages;
-in {
+{ config, lib, pkgs, ... }: {
   imports =
     [
       ../../common/modules/virt.nix
@@ -155,47 +152,94 @@ in {
       # (rWrapper.override { packages = with rPackages; [ tidyverse gtExtras webshot2 ]; })
       # (rstudioWrapper.override{ packages = with rPackages; [ tidyverse gtExtras webshot2 ]; })
       # nheko
+      # python312
+      # python312Packages.pip
+      (pass.withExtensions (exts: [ exts.pass-otp ]))
+      alacritty
+      buf
+      cmake
       darktable
       ddcui
       ddcutil
       discord
       electrum
       element-desktop
+      elmPackages.elm
+      emacs
+      feh
+      ffmpeg
       firefox
       fractal
+      fswatch
       fyne
       gcc
+      gh
       ghidra
+      gimp
+      git
+      git-filter-repo
       gnucash
+      gnumake
+      gnuplot
+      gocode-gomod
+      godef
+      grpcurl
       guestfs-tools
+      haskell-language-server
       hdparm
+      hledger
+      hledger-iadd
+      hledger-ui
+      hledger-web
+      htop
+      httpie
+      imagemagick
       inkscape
+      jq
       kdePackages.okular
+      lf
       libguestfs-with-appliance
       libreoffice
+      mpv
+      neovim
+      nil
+      nodejs_22
       pandoc
+      pciutils
       pcsclite
       pinentry-curses
       pkg-config
-      unstable.claude-code
-      unstable.fence
-      unstable.nono
-      unstable.openlogi
-      unstable.pi-coding-agent
-      unstable.super-productivity
+      protobuf
+      protoc-gen-go
+      protoc-gen-go-grpc
       qmk
+      rustc
       sanoid
       solaar
       texliveFull
       thonny
       thunderbird
+      tmux
+      transmission_4-gtk
+      tree
       ungoogled-chromium
+      unstable.claude-code
+      unstable.fence
+      unstable.go
+      unstable.nono
+      unstable.openlogi
+      unstable.pi-coding-agent
+      unstable.super-productivity
+      unzip
       vesktop
+      wget
       winbox4
       wl-clipboard
       xca
       xournalpp
-    ] ++ (defaultPkgs { inherit pkgs; });
+      yt-dlp
+      zip
+    ];
   };
   services.pcscd.enable = true;
 
