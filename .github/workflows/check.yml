@@ -1,0 +1,18 @@
+# Evaluates every output (including each host's full system) without building.
+# A full build needs the whole closure, which doesn't fit on a GitHub runner;
+# run `nix flake check` locally for that.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - run: nix flake check --no-build

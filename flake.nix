@@ -16,8 +16,27 @@
 
   outputs = inputs:
   let
+    system = "x86_64-linux";
+    pkgs = inputs.nixpkgs.legacyPackages.${system};
     thinkpadT490Setup = import ./hosts/thinkpad-t490;
   in {
     nixosConfigurations.thinkpad-t490 = thinkpadT490Setup inputs;
+
+    # `nix fmt`
+    formatter.${system} = pkgs.nixfmt;
+
+    # `nix develop`
+    devShells.${system}.default = pkgs.mkShell {
+      packages = with pkgs; [
+        deadnix
+        nixd
+        nixfmt
+      ];
+    };
+
+    # `nix flake check` builds every host's full system closure.
+    checks.${system} = builtins.mapAttrs
+      (_: host: host.config.system.build.toplevel)
+      inputs.self.nixosConfigurations;
   };
 }
