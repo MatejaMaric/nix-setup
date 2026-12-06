@@ -44,7 +44,7 @@
           };
           size = 12;
         };
-        terminal.shell.program = "tmux";
+        terminal.shell.program = "bash";
       };
     };
 

@@ -167,6 +167,7 @@
       unstable.claude-code
       unstable.fence
       unstable.go
+      unstable.herdr
       unstable.nono
       unstable.openlogi
       unstable.pi-coding-agent
