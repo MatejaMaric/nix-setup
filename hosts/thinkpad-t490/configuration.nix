@@ -3,8 +3,11 @@
 { config, lib, pkgs, ... }: {
   imports =
     [
-      ../../common/modules/virt.nix
-      ../../common/modules/sanoid.nix
+      ../../modules/nixos/desktop.nix
+      ../../modules/nixos/nix-settings.nix
+      ../../modules/nixos/sanoid.nix
+      ../../modules/nixos/virt.nix
+      ../../modules/nixos/zfs.nix
     ];
 
   boot = {
@@ -12,8 +15,6 @@
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
     };
-    supportedFilesystems = [ "zfs" ];
-    zfs.forceImportRoot = false;
     extraModulePackages = [config.boot.kernelPackages.ddcci-driver];
     kernelModules = ["i2c-dev" "ddcci_backlight"];
   };
@@ -45,68 +46,6 @@
     # };
   };
 
-  nix.settings.experimental-features = ["nix-command" "flakes"];
-
-  services.zfs.autoScrub = {
-    enable = true;
-    pools = [ "rpool" ];
-    interval = "weekly";
-  };
-
-  services.xserver = {
-    enable = true;
-    xkb = {
-      layout = "us";
-      variant = "";
-    };
-    # libinput.enable = true; # Enable touchpad support (enabled default in most desktopManager).
-  };
-
-  services.displayManager.gdm = {
-    enable = true;
-    # debug = true;
-  };
-  services.desktopManager.gnome = {
-    enable = true;
-    # debug = true;
-  };
-
-  # Enable auto-discovery of network printers
-  services.avahi = {
-    enable = true;
-    nssmdns4 = true;
-    openFirewall = true;
-  };
-
-  # Enable CUPS to print documents.
-  services.printing = {
-    enable = true;
-    drivers = with pkgs; [
-      cups-filters
-      cups-browsed
-    ];
-  };
-
-  # Enable support for SANE scanners
-  hardware.sane = {
-    enable = true;
-    extraBackends = [ pkgs.sane-airscan ];
-  };
-
-  # Enable sound with pipewire.
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-  };
-
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = true;
-  };
-
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users = {
     users.mateja = {
@@ -134,18 +73,12 @@
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    users.mateja.imports = [ ../../modules/home-manager ];
+    users.mateja.imports = [ ../../modules/home ];
   };
-
-  fonts.packages = with pkgs; [
-    nerd-fonts.commit-mono
-    source-code-pro
-  ];
 
   environment = {
     sessionVariables = {
       EDITOR = "nvim";
-      XCURSOR_THEME = "Adwaita";
     };
     systemPackages = with pkgs; [
       # (kodi.withPackages (kodiPkgs: with kodiPkgs; [ youtube ] ))
