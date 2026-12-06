@@ -22,8 +22,9 @@
   in {
     nixosConfigurations.thinkpad-t490 = thinkpadT490Setup inputs;
 
-    # `nix fmt`
-    formatter.${system} = pkgs.nixfmt;
+    # `nix fmt` formats the whole repo (treefmt running nixfmt). Plain `nixfmt`
+    # would wait on stdin, since `nix fmt` no longer passes `.` by default.
+    formatter.${system} = pkgs.nixfmt-tree;
 
     # `nix develop`
     devShells.${system}.default = pkgs.mkShell {
