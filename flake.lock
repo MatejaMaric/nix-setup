@@ -1,26 +1,5 @@
 {
   "nodes": {
-    "darwin": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs-darwin"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792800221,
-        "narHash": "sha256-53jIZEWNh96irEXhsMZFoNhLJgGSU3nYl1i4wFQHAsU=",
-        "owner": "lnl7",
-        "repo": "nix-darwin",
-        "rev": "d31953cf55f9027a56e9be938daf5db8c5655663",
-        "type": "github"
-      },
-      "original": {
-        "owner": "lnl7",
-        "ref": "nix-darwin-26.05",
-        "repo": "nix-darwin",
-        "type": "github"
-      }
-    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -62,48 +41,6 @@
         "type": "github"
       }
     },
-    "matejasblog": {
-      "inputs": {
-        "matejascv": "matejascv",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1733170503,
-        "narHash": "sha256-LL5myFOh3HaHYM8y0zsjkGlLvJjrq752jLd4OmLSjZA=",
-        "owner": "MatejaMaric",
-        "repo": "blog",
-        "rev": "9fac2c29fc2b79d515ec594a2a6762060cf13ef1",
-        "type": "github"
-      },
-      "original": {
-        "owner": "MatejaMaric",
-        "repo": "blog",
-        "type": "github"
-      }
-    },
-    "matejascv": {
-      "inputs": {
-        "nixpkgs": [
-          "matejasblog",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1712775290,
-        "narHash": "sha256-SHNvzxFZ3aMeec209Oo9FIdO+vFyKOklFVOXjzWDG4s=",
-        "owner": "MatejaMaric",
-        "repo": "cv",
-        "rev": "edd79a133705536b62983372298f2dbcafac80b6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "MatejaMaric",
-        "repo": "cv",
-        "type": "github"
-      }
-    },
     "nixos-hardware": {
       "inputs": {
         "nixpkgs": "nixpkgs"
@@ -134,22 +71,6 @@
       "original": {
         "type": "tarball",
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
-      }
-    },
-    "nixpkgs-darwin": {
-      "locked": {
-        "lastModified": 1794217284,
-        "narHash": "sha256-Ya0ojDh1BF5zgyZRlehygC0ZvvEg2WaGZWn1xiNozmM=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "f4244ef33645badc8157562b5e80748929b396c2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixpkgs-26.05-darwin",
-        "repo": "nixpkgs",
-        "type": "github"
       }
     },
     "nixpkgs-unstable": {
@@ -186,35 +107,11 @@
     },
     "root": {
       "inputs": {
-        "darwin": "darwin",
         "disko": "disko",
         "home-manager": "home-manager",
-        "matejasblog": "matejasblog",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
-        "nixpkgs-darwin": "nixpkgs-darwin",
-        "nixpkgs-unstable": "nixpkgs-unstable",
-        "yotaLaravel": "yotaLaravel"
-      }
-    },
-    "yotaLaravel": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1715881660,
-        "narHash": "sha256-bukFa5PaDnbdNn/QQdkmFrKvnd70OSXWxjCkV2SG8I4=",
-        "owner": "MatejaMaric",
-        "repo": "yota-laravel",
-        "rev": "0ee30435fe94918836360022ddb3e24cfeed384a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "MatejaMaric",
-        "repo": "yota-laravel",
-        "type": "github"
+        "nixpkgs-unstable": "nixpkgs-unstable"
       }
     }
   },
