@@ -1,6 +1,6 @@
 # See available options: man 5 configuration.nix
 # Open NixOS manual: nixos-help
-{ config, lib, pkgs, pkgs-unstable, ... }:
+{ config, lib, pkgs, ... }:
 let
   defaultPkgs = import ../../common/packages;
 in {
@@ -177,12 +177,12 @@ in {
       pcsclite
       pinentry-curses
       pkg-config
-      pkgs-unstable.claude-code
-      pkgs-unstable.fence
-      pkgs-unstable.nono
-      pkgs-unstable.openlogi
-      pkgs-unstable.pi-coding-agent
-      pkgs-unstable.super-productivity
+      unstable.claude-code
+      unstable.fence
+      unstable.nono
+      unstable.openlogi
+      unstable.pi-coding-agent
+      unstable.super-productivity
       qmk
       sanoid
       solaar
@@ -195,7 +195,7 @@ in {
       wl-clipboard
       xca
       xournalpp
-    ] ++ (defaultPkgs { inherit pkgs pkgs-unstable; });
+    ] ++ (defaultPkgs { inherit pkgs; });
   };
   services.pcscd.enable = true;
 

@@ -1,4 +1,4 @@
-{ pkgs, pkgs-unstable }: with pkgs; [
+{ pkgs }: with pkgs; [
   (pass.withExtensions (exts: [ exts.pass-otp ]))
   alacritty
   buf
@@ -32,7 +32,7 @@
   nil
   nodejs_22
   pciutils
-  pkgs-unstable.go
+  unstable.go
   protobuf
   protoc-gen-go
   protoc-gen-go-grpc
