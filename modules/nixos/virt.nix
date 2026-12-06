@@ -10,7 +10,6 @@
     # Add user to libvirtd group
     users.mateja.extraGroups = [
       "libvirtd"
-      "docker"
     ];
   };
 
@@ -35,8 +34,13 @@
       };
     };
     spiceUSBRedirection.enable = true;
-    docker = {
+    # Rootless Docker: the daemon runs as a systemd user service with your
+    # own permissions, so access to it no longer equals root (unlike the
+    # `docker` group with the rootful daemon).
+    docker.rootless = {
       enable = true;
+      # Points DOCKER_HOST at $XDG_RUNTIME_DIR/docker.sock so the CLI finds it.
+      setSocketVariable = true;
     };
   };
 

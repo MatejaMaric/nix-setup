@@ -141,7 +141,7 @@
       sleep-inactive-battery-type = "nothing";
     };
     "org/gnome/desktop/screensaver" = {
-      lock-enabled = false;
+      lock-enabled = true;
     };
     "org/gnome/mutter" = {
       dynamic-workspaces = true;
