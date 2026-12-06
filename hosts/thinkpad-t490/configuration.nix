@@ -161,7 +161,6 @@ in {
       discord
       electrum
       element-desktop
-      fence
       firefox
       fractal
       fyne
@@ -179,6 +178,8 @@ in {
       pinentry-curses
       pkg-config
       pkgs-unstable.claude-code
+      pkgs-unstable.fence
+      pkgs-unstable.nono
       pkgs-unstable.openlogi
       pkgs-unstable.pi-coding-agent
       pkgs-unstable.super-productivity
