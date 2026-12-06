@@ -1,19 +1,29 @@
-{nixpkgs, nixpkgs-unstable, home-manager, nixos-hardware, disko, ...}:
+{
+  nixpkgs,
+  nixpkgs-unstable,
+  home-manager,
+  nixos-hardware,
+  disko,
+  ...
+}:
 let
   # Shared by the stable package set and `pkgs.unstable`.
   nixpkgsConfig = {
-    allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [
-      "claude-code"
-      "discord"
-      "winbox"
-    ];
+    allowUnfreePredicate =
+      pkg:
+      builtins.elem (nixpkgs.lib.getName pkg) [
+        "claude-code"
+        "discord"
+        "winbox"
+      ];
     permittedInsecurePackages = [
       # "olm-3.2.16"
       # "electron-36.9.5" # used by RStudio
       # "electron-37.10.3"
     ];
   };
-in nixpkgs.lib.nixosSystem {
+in
+nixpkgs.lib.nixosSystem {
   modules = [
     {
       nixpkgs.hostPlatform = "x86_64-linux";

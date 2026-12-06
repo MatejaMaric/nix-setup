@@ -1,22 +1,30 @@
 # See available options: man 5 configuration.nix
 # Open NixOS manual: nixos-help
-{ config, lib, pkgs, ... }: {
-  imports =
-    [
-      ../../modules/nixos/desktop.nix
-      ../../modules/nixos/nix-settings.nix
-      ../../modules/nixos/sanoid.nix
-      ../../modules/nixos/virt.nix
-      ../../modules/nixos/zfs.nix
-    ];
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+{
+  imports = [
+    ../../modules/nixos/desktop.nix
+    ../../modules/nixos/nix-settings.nix
+    ../../modules/nixos/sanoid.nix
+    ../../modules/nixos/virt.nix
+    ../../modules/nixos/zfs.nix
+  ];
 
   boot = {
     loader = {
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
     };
-    extraModulePackages = [config.boot.kernelPackages.ddcci-driver];
-    kernelModules = ["i2c-dev" "ddcci_backlight"];
+    extraModulePackages = [ config.boot.kernelPackages.ddcci-driver ];
+    kernelModules = [
+      "i2c-dev"
+      "ddcci_backlight"
+    ];
   };
 
   time.timeZone = "Europe/Belgrade";
@@ -29,7 +37,7 @@
     firewall = {
       enable = true;
       allowedTCPPorts = [ 22 ];
-      allowedUDPPorts = [];
+      allowedUDPPorts = [ ];
     };
     hosts = {
       # "127.0.0.1" = ["matejamaric.com" "mail.matejamaric.com" "yota.yu1srs.org.rs"];
@@ -175,7 +183,6 @@
     ];
   };
   services.pcscd.enable = true;
-
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
