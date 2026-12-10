@@ -98,6 +98,7 @@
       (pass.withExtensions (exts: [ exts.pass-otp ]))
       alacritty
       buf
+      cargo
       cmake
       darktable
       ddcui
