@@ -9,6 +9,7 @@
 {
   imports = [
     ../../modules/nixos/desktop.nix
+    ../../modules/nixos/niri.nix
     ../../modules/nixos/nix-settings.nix
     ../../modules/nixos/sanoid.nix
     ../../modules/nixos/virt.nix
@@ -81,7 +82,10 @@
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    users.mateja.imports = [ ../../modules/home ];
+    users.mateja.imports = [
+      ../../modules/home
+      ../../modules/home/niri
+    ];
   };
 
   environment = {
